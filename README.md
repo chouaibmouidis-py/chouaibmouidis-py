@@ -8,13 +8,25 @@ I build data pipelines with explicit contracts, traceable inputs and tested fail
 handling. My approach is practical: understand the workload, measure resource use,
 and choose the simplest architecture that meets the need.
 
-## Consulting
+## Available for remote consulting and project work
 
-I offer consulting on data architecture design, pipeline auditing and resource
-optimization. Each engagement starts with the client's workload and constraints:
-identify failure risks, measure resource use and deliver prioritized recommendations.
+I help businesses investigate unreliable pipelines, measure resource use and
+design data processing that fits their workload.
 
-[Discuss a project on LinkedIn](https://www.linkedin.com/in/chouaib-mouid-200893438/)
+| Service | What you receive |
+| --- | --- |
+| **Pipeline audit** | Review of Python/SQL processing, memory use, I/O and failure handling; a written diagnosis with measurements and prioritized recommendations. |
+| **Focused proof of concept** | An experiment on a representative sample of your data, with agreed acceptance criteria, measured results and documented limitations. |
+| **Architecture and custom pipelines** | A scoped design and implementation, with tested ingestion and transformation, publication checks, documentation and handover. |
+
+Each engagement starts with your data, access constraints and operational needs.
+Scope, deliverables, acceptance criteria, schedule and pricing are agreed before
+the work begins. Cost-reduction recommendations are grounded in measured workload
+and billing evidence.
+
+**Have a pipeline to investigate or a data project to build?**
+[Contact me on LinkedIn](https://www.linkedin.com/in/chouaib-mouid-200893438/)
+with a short description of your sources, the problem and the outcome you need.
 
 ## Engineering principles
 
