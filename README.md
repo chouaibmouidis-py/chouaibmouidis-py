@@ -1,12 +1,20 @@
 # Chouaib Mouid
 
-**Data Engineering · Python · SQL · Resource-conscious architecture**
+**Data Engineering Consultant · Reliable pipelines · Resource-efficient architecture**
 
 Turning raw data into reliable information for better decisions.
 
 I build data pipelines with explicit contracts, traceable inputs and tested failure
 handling. My approach is practical: understand the workload, measure resource use,
 and choose the simplest architecture that meets the need.
+
+## Consulting
+
+I offer consulting on data architecture design, pipeline auditing and resource
+optimization. Each engagement starts with the client's workload and constraints:
+identify failure risks, measure resource use and deliver prioritized recommendations.
+
+[Discuss a project on LinkedIn](https://www.linkedin.com/in/chouaib-mouid-200893438/)
 
 ## Engineering principles
 
@@ -31,10 +39,12 @@ progressive processing and checked Parquet publication.
 ![pytest](https://img.shields.io/badge/pytest-0A9EDC?logo=pytest&logoColor=white)
 ![uv](https://img.shields.io/badge/uv-DE5FE9?logo=uv&logoColor=white)
 
-FinOps means reducing unnecessary work and qualifying the trade-offs, rather than
-assuming a newer tool will be cheaper. The project documents synthetic memory
-guards and storage experiments, including cases where a proposed change was not
-retained. These are local measurements, not cloud-bill savings.
+Resource efficiency starts with measured trade-offs. In one synthetic batching
+experiment, increasing input from **100 to 5,000 records (50×)** changed the traced
+Python allocation peak from **270,743 to 274,676 bytes**, with batches of 64.
+This measures application batching, excluding PDF parsing, native engine memory
+and total process RAM. It is not a measurement of energy or cloud-bill savings.
+See the [protocol and limitations](https://github.com/chouaibmouidis-py/Moto_Sport_BMW_Pipeline/blob/main/docs/bronze_progressive_processing.md).
 
 **Current status:** public sports-data display, automated collection and remote
 publication are suspended pending source-use permission clarification. The
