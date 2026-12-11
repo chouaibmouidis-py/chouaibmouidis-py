@@ -1,30 +1,38 @@
 # Chouaib Mouid
 
-**Data Engineering Consultant · Reliable pipelines · Resource-efficient architecture**
+**Founder and creator of [LeanTrace](https://leantrace.org/)** · Traceable data workflows, from ingestion to SQL
 
-Turning raw data into reliable information for better decisions.
+I build LeanTrace, a Python data engineering framework that keeps the original
+data, applies explicit rules and publishes results you can inspect.
 
-I build data pipelines with explicit contracts, traceable inputs and tested failure
-handling. My approach is practical: understand the workload, measure resource use,
-and choose the simplest architecture that meets the need.
+## LeanTrace
 
-## Available for remote consulting and project work
+Data lives in several places, reports disagree, and nobody can say where a
+figure came from. LeanTrace connects reception, quality checks and publication
+in one Raw → Silver → Gold workflow.
 
-I help businesses investigate unreliable pipelines, measure resource use and
-design data processing that fits their workload.
-
-| Service | What you receive |
+| Layer | What it does |
 | --- | --- |
-| **Pipeline audit** | Review of Python/SQL processing, memory use, I/O and failure handling; a written diagnosis with measurements and prioritized recommendations. |
-| **Focused proof of concept** | An experiment on a representative sample of your data, with agreed acceptance criteria, measured results and documented limitations. |
-| **Architecture and custom pipelines** | A scoped design and implementation, with tested ingestion and transformation, publication checks, documentation and handover. |
+| **Raw** | Keeps the original and records its SHA-256 fingerprint |
+| **Silver** | Applies configured checks and keeps rejected records for review |
+| **Gold** | Publishes accepted data as datasets ready for SQL |
 
-Each engagement starts with your data, access constraints and operational needs.
-Scope, deliverables, acceptance criteria, schedule and pricing are agreed before
-the work begins. Cost-reduction recommendations are grounded in measured workload
-and billing evidence.
+[Website](https://leantrace.org/) ·
+[Demo](https://leantrace.org/demo.html) ·
+[Engineering paper](https://leantrace.org/engineering.html) ·
+[Product walkthrough](https://youtu.be/TbRIWUgPMa0)
 
-**Have a pipeline to investigate or a data project to build?**
+**Try it:** the [public sandbox](https://github.com/chouaibmouidis-py/leantrace-sandbox)
+reproduces Raw, Silver and Gold checks locally with one command.
+
+The framework source is private. The hosted service is under development.
+
+## Consulting
+
+Alongside LeanTrace, I take on data engineering engagements: pipeline audits,
+focused proofs of concept and scoped pipeline builds. Scope, deliverables,
+schedule and pricing are agreed before the work begins.
+
 [Contact me on LinkedIn](https://www.linkedin.com/in/chouaib-mouid-200893438/)
 with a short description of your sources, the problem and the outcome you need.
 
@@ -36,38 +44,24 @@ with a short description of your sources, the problem and the outcome you need.
 - Avoid redundant reads, full-payload copies and unnecessary infrastructure.
 - Measure performance and resource use before claiming savings.
 
-## Featured project: BMW Motorsport Pipeline
+## Studies and earlier work
 
-[Explore the code and documentation →](https://github.com/chouaibmouidis-py/Moto_Sport_BMW_Pipeline)
-
-A Python/SQL pipeline for official motorsport reports, using Bronze, Silver and
-Gold layers. It combines JSON, CSV and PDF extraction, SHA-256 provenance,
-progressive processing and checked Parquet publication.
+| Project | What it shows |
+| --- | --- |
+| [DuckDB concurrency study](https://github.com/chouaibmouidis-py/duckdb-concurrency-study) | DuckDB, Quack and DuckLake/PostgreSQL under concurrent writers, on a 16.1M-event warehouse; local and cloud catalogs compared |
+| [GH Archive Analytics](https://github.com/chouaibmouidis-py/Gh_Archive_Analytics) | dbt and DuckDB on 16.1M GitHub events, on local hardware |
+| [BMW Motorsport Pipeline](https://github.com/chouaibmouidis-py/Moto_Sport_BMW_Pipeline) | Bronze, Silver and Gold layers over JSON, CSV and PDF race reports with SHA-256 provenance; demonstration suspended pending source permissions |
+| [Job Postings Analytics](https://github.com/chouaibmouidis-py/DBT_project) | dbt on DuckDB and Databricks: dimensional model, incremental loading, SCD2 history |
 
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
 ![SQL](https://img.shields.io/badge/SQL-336791)
 ![DuckDB](https://img.shields.io/badge/DuckDB-FFF000?logo=duckdb&logoColor=black)
 ![Parquet](https://img.shields.io/badge/Apache_Parquet-50ABF1?logo=apacheparquet&logoColor=white)
+![dbt](https://img.shields.io/badge/dbt-FF694B?logo=dbt&logoColor=white)
 ![pytest](https://img.shields.io/badge/pytest-0A9EDC?logo=pytest&logoColor=white)
 ![uv](https://img.shields.io/badge/uv-DE5FE9?logo=uv&logoColor=white)
 
-Resource efficiency starts with measured trade-offs. In one synthetic batching
-experiment, increasing input from **100 to 5,000 records (50×)** changed the traced
-Python allocation peak from **270,743 to 274,676 bytes**, with batches of 64.
-This measures application batching, excluding PDF parsing, native engine memory
-and total process RAM. It is not a measurement of energy or cloud-bill savings.
-See the [protocol and limitations](https://github.com/chouaibmouidis-py/Moto_Sport_BMW_Pipeline/blob/main/docs/bronze_progressive_processing.md).
-
-**Current status:** public sports-data display, automated collection and remote
-publication are suspended pending source-use permission clarification. The
-repository documents the restrictions and the implemented permission gates.
-
-## Technical notes and experiments
-
-- [Progressive Bronze processing: PDF batches and memory boundaries](https://github.com/chouaibmouidis-py/Moto_Sport_BMW_Pipeline/blob/main/docs/bronze_progressive_processing.md)
-- [JSON preparation: removing full Python document copies](https://github.com/chouaibmouidis-py/Moto_Sport_BMW_Pipeline/blob/main/docs/bronze_json_memory.md)
-- [Parquet and Vortex: protocol, measurements and limitations](https://github.com/chouaibmouidis-py/Moto_Sport_BMW_Pipeline/blob/main/docs/parquet_vortex_benchmark.md)
-
 ## Connect
 
-[Data engineering and architecture reflections on LinkedIn](https://www.linkedin.com/in/chouaib-mouid-200893438/)
+[LinkedIn](https://www.linkedin.com/in/chouaib-mouid-200893438/) ·
+[leantrace.org](https://leantrace.org/)
