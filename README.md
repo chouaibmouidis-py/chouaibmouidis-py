@@ -1,67 +1,87 @@
 # Chouaib Mouid
 
-**Founder and creator of [LeanTrace](https://leantrace.org/)** · Traceable data workflows, from ingestion to SQL
+**Founder and creator of [LeanTrace](https://leantrace.org/)** · From source data to published datasets
 
-I build LeanTrace, a Python data engineering framework that keeps the original
-data, applies explicit rules and publishes results you can inspect.
+I build LeanTrace, a Python data engineering framework that preserves original
+inputs, applies explicit quality rules and publishes traceable datasets for
+SQL analysis and reporting tools.
 
 ## LeanTrace
 
-Data lives in several places, reports disagree, and nobody can say where a
-figure came from. LeanTrace connects reception, quality checks and publication
-in one Raw → Silver → Gold workflow.
+**Raw → Silver → Gold → Destination**
 
-| Layer | What it does |
+| Stage | What it does |
 | --- | --- |
-| **Raw** | Keeps the original and records its SHA-256 fingerprint |
-| **Silver** | Applies configured checks and keeps rejected records for review |
-| **Gold** | Publishes accepted data as datasets ready for SQL |
+| **Raw** | Preserves received data and records its SHA-256 fingerprint |
+| **Silver** | Standardizes records, applies configured rules and retains rejected rows with their reasons |
+| **Gold** | Publishes SQL transformations over accepted Silver data |
+| **Destination** | Transfers verified Gold snapshots to a configured local or cloud database for BI access |
+
+The workspace brings together source schedules, versioned conversion plans and
+business rules, published runs, Gold SQL and destination transfer monitoring.
+Gold publication stays independent of transfers and BI readers.
 
 [Website](https://leantrace.org/) ·
-[Demo](https://leantrace.org/demo.html) ·
-[Engineering paper](https://leantrace.org/engineering.html) ·
-[Product walkthrough](https://youtu.be/TbRIWUgPMa0)
+[Product demo](https://leantrace.org/demo.html) ·
+[Current walkthrough](https://youtu.be/MURyA4HrJh8) ·
+[Engineering paper](https://leantrace.org/engineering.html)
 
-**Try it:** the [public sandbox](https://github.com/chouaibmouidis-py/leantrace-sandbox)
-reproduces Raw, Silver and Gold checks locally with one command.
+## Measured workflow qualification
 
-The framework source is private. The hosted service is under development.
+The December 13–14 AWS qualification exercised the complete workflow on real
+public data over approximately 36 hours:
 
-## Consulting
+- **15 public sources configured; 22 Gold business tables published.**
+- **More than 3.3 million accepted NYC Taxi records** in the detailed Gold table.
+- **41,533 stored files verified, with zero integrity errors**, including the
+  Raw → Silver → Gold provenance links.
+- Automatic service recovery after two memory stops, with the application
+  available again in **12 and 13 seconds**; processing and transfers resumed.
 
-Alongside LeanTrace, I take on data engineering engagements: pipeline audits,
-focused proofs of concept and scoped pipeline builds. Scope, deliverables,
-schedule and pricing are agreed before the work begins.
+A separate **66-hour ingestion trial** verified collection from three public
+APIs alongside a simulated Kafka flow. The
+[engineering paper](https://leantrace.org/engineering.html) presents both
+workloads, their execution windows, results and verification.
+
+The framework now uses controlled Gold reads and transfer budgets tied to the
+workload profile. Transfers wait for capacity and return their reservation after
+success or failure.
+
+## Run the public sandbox
+
+The [LeanTrace sandbox](https://github.com/chouaibmouidis-py/leantrace-sandbox)
+is a standalone exercise using synthetic machine measurements. Inspect the
+original bytes, accepted and rejected records, Gold summaries and integrity
+metadata on your own machine.
+
+```sh
+git clone https://github.com/chouaibmouidis-py/leantrace-sandbox.git
+cd leantrace-sandbox
+uv run --locked python sandbox.py
+```
+
+Expected result: **3 accepted measurements, 1 rejected measurement and 2 machine
+summaries**. The repository includes the commands to run its verification suite.
+The LeanTrace framework source remains private.
+
+## Deploy LeanTrace
+
+I help organizations implement LeanTrace around their data sources, quality rules
+and reporting needs: source configuration, workflow setup, local or cloud
+destinations and access to published datasets.
 
 [Contact me on LinkedIn](https://www.linkedin.com/in/chouaib-mouid-200893438/)
-with a short description of your sources, the problem and the outcome you need.
+or [through LeanTrace](https://leantrace.org/contact.html) to discuss implementing
+LeanTrace for your workflow.
 
 ## Engineering principles
 
 - Preserve source information and make transformations explainable.
-- Write regression tests before fixing behavioral defects.
-- Validate candidate outputs before publishing them; preserve existing results on failure.
-- Avoid redundant reads, full-payload copies and unnecessary infrastructure.
-- Measure performance and resource use before claiming savings.
+- Start behavioral fixes with reproducing regression tests.
+- Validate outputs before publication and preserve previous results on failure.
+- Share resources explicitly and avoid redundant reads and unnecessary infrastructure.
+- Document measured results and connect each dataset to its source.
 
-## Studies and earlier work
-
-| Project | What it shows |
-| --- | --- |
-| [DuckDB concurrency study](https://github.com/chouaibmouidis-py/duckdb-concurrency-study) | DuckDB, Quack and DuckLake/PostgreSQL under concurrent writers, on a 16.1M-event warehouse; local and cloud catalogs compared |
-| [GH Archive Analytics](https://github.com/chouaibmouidis-py/Gh_Archive_Analytics) | dbt and DuckDB on 16.1M GitHub events, on local hardware |
-| [BMW Motorsport Pipeline](https://github.com/chouaibmouidis-py/Moto_Sport_BMW_Pipeline) | Bronze, Silver and Gold layers over JSON, CSV and PDF race reports with SHA-256 provenance; demonstration suspended pending source permissions |
-| [Job Postings Analytics](https://github.com/chouaibmouidis-py/DBT_project) | dbt on DuckDB and Databricks: dimensional model, incremental loading, SCD2 history |
-
-![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-336791)
-![DuckDB](https://img.shields.io/badge/DuckDB-FFF000?logo=duckdb&logoColor=black)
-![Parquet](https://img.shields.io/badge/Apache_Parquet-50ABF1?logo=apacheparquet&logoColor=white)
-![dbt](https://img.shields.io/badge/dbt-FF694B?logo=dbt&logoColor=white)
-![pytest](https://img.shields.io/badge/pytest-0A9EDC?logo=pytest&logoColor=white)
-![uv](https://img.shields.io/badge/uv-DE5FE9?logo=uv&logoColor=white)
-
-## Connect
-
-[LinkedIn](https://www.linkedin.com/in/chouaib-mouid-200893438/) ·
-[leantrace.org](https://leantrace.org/)
+[LeanTrace](https://leantrace.org/) ·
+[Public sandbox](https://github.com/chouaibmouidis-py/leantrace-sandbox) ·
+[LinkedIn](https://www.linkedin.com/in/chouaib-mouid-200893438/)
