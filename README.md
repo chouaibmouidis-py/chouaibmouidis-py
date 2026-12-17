@@ -67,6 +67,8 @@ links to the complete platform journey.
 
 ## Put LeanTrace to work
 
+LeanTrace serves organizations of any size, including large enterprises. Each deployment is defined by its sources, processing capacity, access requirements and contractual service commitments.
+
 I work with organizations implementing LeanTrace around their sources, business
 rules, reporting needs and access requirements.
 
