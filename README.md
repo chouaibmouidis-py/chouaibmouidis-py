@@ -1,58 +1,59 @@
 # Chouaib Mouid
 
-**Founder and creator of [LeanTrace](https://leantrace.org/)** · From source data to published datasets
+**Founder & creator of [LeanTrace](https://leantrace.org/)**
 
-I build LeanTrace, a Python data engineering framework that preserves original
-inputs, applies explicit quality rules and publishes traceable datasets for
-SQL analysis and reporting tools.
-
-## LeanTrace
+I build and operate LeanTrace: a hosted data workflow platform that connects
+business sources, applies explicit quality rules and publishes traceable datasets
+for SQL and BI.
 
 **Raw → Silver → Gold → Destination**
 
-| Stage | What it does |
+[Explore LeanTrace](https://leantrace.org/) ·
+[Get started](https://leantrace.org/getting-started.html) ·
+[Watch the product](https://leantrace.org/demo.html) ·
+[Run the public sandbox](https://github.com/chouaibmouidis-py/leantrace-sandbox)
+
+## From connected sources to business results
+
+LeanTrace brings together CRM APIs, files, feeds, databases, object storage
+and event streams within one operating workflow.
+
+- Preserve received files and their **SHA-256 fingerprints**.
+- Apply configured conversions, keys, relationships and business rules.
+- Keep quarantined records with their rejection reasons.
+- Build **facts and dimensions**, inspect the records and enable automatic Gold publication.
+- Query published datasets and transfer them to the configured cloud destination
+  or local Linux server for BI access.
+- Inspect the distinct Gold file fingerprints behind a joined business result.
+
+Source collection, Silver processing and Gold publication each follow their
+saved schedules. Gold publication remains independent of destination transfers,
+BI readers and email delivery.
+
+LeanTrace hosts, operates and maintains the platform. Customer administrators
+configure their workflows; consumers use the published data they are authorized
+to access. The implementation remains private.
+
+[Follow the illustrated user guide](https://leantrace.org/user-guide.html) ·
+[Connect a CRM](https://leantrace.org/user-guide.html#connect-a-crm) ·
+[Inspect provenance in BI](https://leantrace.org/user-guide.html#trace-joined-business-rows)
+
+## Verified workflows
+
+| Qualification | Verified result |
 | --- | --- |
-| **Raw** | Preserves received data and records its SHA-256 fingerprint |
-| **Silver** | Standardizes records, applies configured rules and retains rejected rows with their reasons |
-| **Gold** | Publishes SQL transformations over accepted Silver data |
-| **Destination** | Transfers verified Gold snapshots to a configured local or cloud database for BI access |
+| **End-to-end workflow** | Approximately 36 hours, 15 configured sources, 22 Gold tables and 41,533 files verified with zero integrity errors. Processing and transfers resumed after two configured memory-budget stops; service recovered in 12 and 13 seconds. |
+| **Collection endurance** | A separate 66-hour ingestion trial. |
+| **Sales and logistics** | 4 facts, 9 dimensions and 23 relationships, automatic publication and BI results across more than 700,000 business records. Displayed groups matched independent destination queries. |
+| **CRM** | Live API collection of 2,500 company, contact and opportunity records; scheduled Raw/Silver and Gold processing, three published tables and two relationships with zero orphan records. |
 
-The workspace brings together source schedules, versioned conversion plans and
-business rules, published runs, Gold SQL and destination transfer monitoring.
-Gold publication stays independent of transfers and BI readers.
+[Read the engineering paper](https://leantrace.org/engineering.html) ·
+[Review the verified behavior](https://leantrace.org/verified-behavior.html)
 
-[Website](https://leantrace.org/) ·
-[Product demo](https://leantrace.org/demo.html) ·
-[Current walkthrough](https://youtu.be/MURyA4HrJh8) ·
-[Engineering paper](https://leantrace.org/engineering.html)
+## Try the public sandbox
 
-## Measured workflow qualification
-
-The December 13–14 AWS qualification exercised the complete workflow on real
-public data over approximately 36 hours:
-
-- **15 public sources configured; 22 Gold business tables published.**
-- **More than 3.3 million accepted NYC Taxi records** in the detailed Gold table.
-- **41,533 stored files verified, with zero integrity errors**, including the
-  Raw → Silver → Gold provenance links.
-- Automatic service recovery after two memory stops, with the application
-  available again in **12 and 13 seconds**; processing and transfers resumed.
-
-A separate **66-hour ingestion trial** verified collection from three public
-APIs alongside a simulated Kafka flow. The
-[engineering paper](https://leantrace.org/engineering.html) presents both
-workloads, their execution windows, results and verification.
-
-The framework now uses controlled Gold reads and transfer budgets tied to the
-workload profile. Transfers wait for capacity and return their reservation after
-success or failure.
-
-## Run the public sandbox
-
-The [LeanTrace sandbox](https://github.com/chouaibmouidis-py/leantrace-sandbox)
-is a standalone exercise using synthetic machine measurements. Inspect the
-original bytes, accepted and rejected records, Gold summaries and integrity
-metadata on your own machine.
+Run the standalone measurement exercise, inspect its original input, accepted and
+quarantined records, and verify the published summaries and Raw fingerprint.
 
 ```sh
 git clone https://github.com/chouaibmouidis-py/leantrace-sandbox.git
@@ -60,28 +61,21 @@ cd leantrace-sandbox
 uv run --locked python sandbox.py
 ```
 
-Expected result: **3 accepted measurements, 1 rejected measurement and 2 machine
-summaries**. The repository includes the commands to run its verification suite.
-The LeanTrace framework source remains private.
+**Expected result:** 3 accepted measurements, 1 quarantined measurement and
+2 machine summaries. The repository includes its verification commands and
+links to the complete platform journey.
 
-## Deploy LeanTrace
+## Put LeanTrace to work
 
-I help organizations implement LeanTrace around their data sources, quality rules
-and reporting needs: source configuration, workflow setup, local or cloud
-destinations and access to published datasets.
+I work with organizations implementing LeanTrace around their sources, business
+rules, reporting needs and access requirements.
 
-[Contact me on LinkedIn](https://www.linkedin.com/in/chouaib-mouid-200893438/)
-or [through LeanTrace](https://leantrace.org/contact.html) to discuss implementing
-LeanTrace for your workflow.
+[Discuss your workflow](https://leantrace.org/contact.html) ·
+[Compare plans](https://leantrace.org/pricing.html) ·
+[Connect on LinkedIn](https://www.linkedin.com/in/chouaib-mouid-200893438/)
 
-## Engineering principles
+## How I build
 
-- Preserve source information and make transformations explainable.
-- Start behavioral fixes with reproducing regression tests.
-- Validate outputs before publication and preserve previous results on failure.
-- Share resources explicitly and avoid redundant reads and unnecessary infrastructure.
-- Document measured results and connect each dataset to its source.
-
-[LeanTrace](https://leantrace.org/) ·
-[Public sandbox](https://github.com/chouaibmouidis-py/leantrace-sandbox) ·
-[LinkedIn](https://www.linkedin.com/in/chouaib-mouid-200893438/)
+Preserve source information. Start behavioral fixes with regression tests.
+Verify published results and their provenance. Share resources explicitly,
+reduce unnecessary work, and document measured behavior.
